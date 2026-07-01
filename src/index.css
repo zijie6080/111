@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+ * 全局基础
+ * ---------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-neutral-50 text-neutral-900 antialiased;
+}
+
+/* ------------------------------------------------------------------
+ * 高亮编辑器:textarea 与 backdrop 必须共享完全一致的排版,
+ * 才能让透明文字的 textarea 与显示高亮的 backdrop 精确对齐。
+ * 下面的类同时作用在两者上。
+ * ---------------------------------------------------------------- */
+.editor-shared {
+  @apply w-full text-[15px] leading-7 tracking-normal;
+  font-family: inherit;
+  /* 让长词与英文数字正常换行,避免溢出错位 */
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  padding: 1rem;
+}
+
+/* 透明文字的输入层,只保留光标 */
+.editor-input {
+  @apply absolute inset-0 resize-none bg-transparent text-transparent;
+  caret-color: #ff2442;
+  -webkit-text-fill-color: transparent;
+  outline: none;
+}
+
+/* 显示高亮的背景层,不接收指针事件 */
+.editor-backdrop {
+  @apply pointer-events-none absolute inset-0 overflow-auto text-neutral-900;
+}
+
+/* 命中词:标红 + 浅红底 + 波浪下划线 */
+.hit-mark {
+  color: #d1002e;
+  background-color: theme('colors.xhs.bg');
+  border-radius: 3px;
+  text-decoration: underline wavy #ff2442;
+  text-underline-offset: 3px;
+  /* 允许点击定位时被 JS 加上 .hit-active 做闪烁 */
+  transition: background-color 0.25s ease;
+}
+
+/* 点击结果面板某词时,对应原文位置闪一下 */
+.hit-active {
+  background-color: #ffd0d7 !important;
+  box-shadow: 0 0 0 2px #ff2442;
+}
+
+/* 隐藏滚动条视觉噪音(功能保留) */
+.editor-backdrop::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
